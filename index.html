@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grace Anne O. Gandeza — Virtual Assistant</title>
+  <style>
+    /* ── Variables ─────────────────────────────────────────────── */
+    :root {
+      --blue:    #004A94;
+      --black:   #000000;
+      --white:   #ffffff;
+      --navy:    #001a3d;
+      --body:    #111111;
+      --mid:     #444444;
+      --rule:    #d0dae8;
+      --cardbg:  #eef3fb;
+      --navtxt:  #6aaaf5;
+      --subtext: #6688aa;
+      --pill-bg: #0a0a0a;
+    }
+
+    /* ── Reset ─────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      color: var(--body);
+      background: var(--white);
+    }
+
+    /* ── NAV ───────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--black);
+      border-top: 2px solid var(--blue);
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+    }
+    .nav-logo {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      color: var(--navtxt);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    /* hamburger (mobile) */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--navtxt);
+      border-radius: 2px;
+      transition: all 0.25s;
+    }
+
+    /* ── HERO ──────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      background: var(--black);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 40px 60px;
+    }
+    .hero-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--blue);
+      margin-bottom: 14px;
+    }
+    .hero-divider {
+      width: 44px;
+      height: 1px;
+      background: var(--blue);
+      margin: 0 auto 22px;
+    }
+    .hero-name {
+      font-size: clamp(30px, 5vw, 52px);
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+    .hero-tagline {
+      font-size: 16px;
+      color: var(--navtxt);
+      margin-bottom: 10px;
+    }
+    .hero-spec {
+      font-size: 13px;
+      color: #445566;
+      margin-bottom: 4px;
+    }
+    .hero-rule {
+      width: 160px;
+      height: 1px;
+      background: var(--blue);
+      margin: 16px auto 32px;
+      opacity: 0.5;
+    }
+    .hero-btn {
+      display: inline-block;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 13px 36px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .hero-btn:hover {
+      background: #0060bf;
+      transform: translateY(-1px);
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      color: #222;
+      letter-spacing: 0.08em;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-scroll svg { opacity: 0.35; animation: bounce 1.8s infinite; }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(4px); }
+    }
+
+    /* ── SECTION SHARED ────────────────────────────────────────── */
+    section { padding: 80px 40px; }
+    .container { max-width: 1000px; margin: 0 auto; }
+    .section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .section-heading {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 6px;
+    }
+    .section-bar {
+      height: 2px;
+      background: var(--blue);
+      margin-bottom: 24px;
+      border-radius: 2px;
+    }
+
+    /* ── ABOUT ─────────────────────────────────────────────────── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 40px;
+      align-items: start;
+      margin-bottom: 40px;
+    }
+    .about-bio p {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--body);
+      margin-bottom: 18px;
+    }
+    .about-bio p:last-child { margin-bottom: 0; }
+    .facts-card {
+      border: 1px solid var(--blue);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .facts-card-bar {
+      height: 3px;
+      background: var(--blue);
+    }
+    .fact-row {
+      padding: 12px 16px 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .fact-row:last-child { border-bottom: none; }
+    .fact-key {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--blue);
+      margin-bottom: 3px;
+    }
+    .fact-val {
+      font-size: 13px;
+      color: var(--body);
+    }
+    .about-divider {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin-bottom: 24px;
+    }
+    .strengths-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .strength-card {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 18px 16px 16px;
+      position: relative;
+    }
+    .strength-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--blue);
+      border-radius: 6px 6px 0 0;
+    }
+    .strength-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 6px;
+    }
+    .strength-bar {
+      width: 30px;
+      height: 1px;
+      background: var(--blue);
+      margin-bottom: 10px;
+    }
+    .strength-desc {
+      font-size: 12.5px;
+      color: var(--mid);
+      line-height: 1.6;
+    }
+
+    /* ── SERVICES ──────────────────────────────────────────────── */
+    #services { background: var(--white); padding-bottom: 0; }
+    .services-intro {
+      font-size: 14px;
+      color: var(--mid);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 0;
+    }
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .service-card-top {
+      height: 3px;
+      background: var(--blue);
+    }
+    .service-card-body { padding: 18px 20px 20px; }
+    .service-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+    .service-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+    .service-divider {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin-bottom: 14px;
+    }
+    .service-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .service-items li {
+      font-size: 12.5px;
+      color: var(--body);
+      line-height: 1.45;
+      padding-left: 12px;
+      position: relative;
+    }
+    .service-items li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--blue);
+    }
+    .tools-strip {
+      background: var(--black);
+      border-top: 1.5px solid var(--blue);
+      padding: 16px 40px;
+      margin-top: 32px;
+    }
+    .tools-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .tools-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tool-pill {
+      background: var(--pill-bg);
+      color: var(--navtxt);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 3px;
+    }
+
+    /* ── EXPERIENCE ────────────────────────────────────────────── */
+    #experience { background: var(--white); }
+    .exp-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 0;
+    }
+    .exp-card {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      display: flex;
+      overflow: hidden;
+    }
+    .exp-card-accent {
+      width: 4px;
+      background: var(--blue);
+      flex-shrink: 0;
+    }
+    .exp-card-body { padding: 20px 24px; flex: 1; }
+    .exp-role {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 6px;
+    }
+    .exp-meta {
+      font-size: 12.5px;
+      color: var(--mid);
+      margin-bottom: 12px;
+    }
+    .exp-company {
+      font-weight: 700;
+      color: var(--blue);
+    }
+    .exp-desc {
+      font-size: 13px;
+      color: var(--mid);
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+    .exp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .exp-tag {
+      background: var(--cardbg);
+      color: var(--blue);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 3px;
+    }
+
+    /* ── WHY GRACE ─────────────────────────────────────────────── */
+    .why-grace {
+      background: var(--navy);
+      border-top: 1.5px solid var(--blue);
+      border-bottom: 1.5px solid var(--blue);
+      padding: 36px 40px;
+      margin-top: 40px;
+    }
+    .why-grace .container { max-width: 1000px; margin: 0 auto; }
+    .why-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--blue);
+      margin-bottom: 20px;
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .why-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .why-desc {
+      font-size: 12px;
+      color: var(--subtext);
+      line-height: 1.55;
+    }
+
+    /* ── CONTACT FOOTER ────────────────────────────────────────── */
+    #contact {
+      background: var(--black);
+      border-top: 1.5px solid var(--blue);
+      padding: 36px 40px;
+    }
+    #contact .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .contact-left .contact-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+    .contact-heading {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .contact-info {
+      font-size: 13px;
+      color: var(--subtext);
+    }
+    .contact-btn {
+      display: inline-block;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 13px 30px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .contact-btn:hover { background: #0060bf; }
+    .footer-copy {
+      background: var(--black);
+      text-align: center;
+      padding: 16px 40px;
+      font-size: 11px;
+      color: #222;
+      border-top: 1px solid #111;
+    }
+
+    /* ── MOBILE ────────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; flex-direction: column; gap: 0; position: fixed;
+        top: 52px; left: 0; right: 0; background: var(--black);
+        border-bottom: 1px solid #111; padding: 8px 0; }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 12px 24px; font-size: 14px; }
+      .nav-toggle { display: flex; }
+
+      section { padding: 60px 20px; }
+      .tools-strip, .why-grace, #contact { padding-left: 20px; padding-right: 20px; }
+
+      .about-grid { grid-template-columns: 1fr; }
+      .facts-card { order: -1; }
+      .strengths-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .services-grid { grid-template-columns: 1fr; }
+
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+
+      #contact .container { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-name { font-size: 28px; }
+      .strengths-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ─────────────────────────────────────────────────────── -->
+<nav>
+  <a href="#hero" class="nav-logo">GRACE GANDEZA</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ────────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-label">VIRTUAL ASSISTANT</div>
+  <div class="hero-divider"></div>
+  <h1 class="hero-name">Grace Anne O. Gandeza</h1>
+  <p class="hero-tagline">Precision behind the scenes. Results that speak.</p>
+  <p class="hero-spec">Real Estate &nbsp;·&nbsp; Medical &nbsp;·&nbsp; Administrative Support</p>
+  <div class="hero-rule"></div>
+  <a href="mailto:grace.a.gandeza@gmail.com" class="hero-btn">Let's Work Together</a>
+  <div class="hero-scroll">
+    <span>scroll to explore</span>
+    <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
+      <path d="M1 1l5 5 5-5" stroke="#6aaaf5" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ── ABOUT ───────────────────────────────────────────────────── -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">ABOUT</div>
+    <h2 class="section-heading">The person behind the work.</h2>
+    <div class="section-bar" style="width:145px;"></div>
+
+    <div class="about-grid">
+      <div class="about-bio">
+        <p>I am a Virtual Assistant based in Makati, Philippines with three years of verified remote experience supporting US-based professionals in real estate and healthcare.</p>
+        <p>At Kim Barber Group in Ashburn, Virginia, I handled transaction pipelines, MLS listings, and agent communications for a team of active real estate agents. At Medix Global in Oak Brook, Illinois, I keep a multi-provider clinic running. Scheduling, EMR records, insurance verification, billing documentation. All covered.</p>
+        <p>I am fluent in English, Filipino, and Japanese. I show up every day, I get things done, and I care about the work I put my name on.</p>
+      </div>
+      <div class="facts-card">
+        <div class="facts-card-bar"></div>
+        <div class="fact-row">
+          <div class="fact-key">LOCATION</div>
+          <div class="fact-val">Makati, Philippines</div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-key">AVAILABILITY</div>
+          <div class="fact-val">Full-Time or Part-Time</div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-key">LANGUAGES</div>
+          <div class="fact-val">English, Filipino, Japanese</div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-key">EXPERIENCE</div>
+          <div class="fact-val">3 Years Remote VA</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="about-divider" />
+    <div class="section-label">WHAT I BRING</div>
+
+    <div class="strengths-grid">
+      <div class="strength-card">
+        <div class="strength-title">Remote-Ready</div>
+        <div class="strength-bar"></div>
+        <p class="strength-desc">Three years fully remote with US-based companies. No supervision needed. Deadlines are met, updates are proactive, and communication never drops.</p>
+      </div>
+      <div class="strength-card">
+        <div class="strength-title">Detail-Oriented</div>
+        <div class="strength-bar"></div>
+        <p class="strength-desc">Real estate and medical records have no room for mistakes. Every entry is checked before it goes out. Anything off gets flagged, not ignored.</p>
+      </div>
+      <div class="strength-card">
+        <div class="strength-title">Multilingual</div>
+        <div class="strength-bar"></div>
+        <p class="strength-desc">Fluent in English, Filipino, and Japanese - a genuine advantage for clients working with diverse or international contacts.</p>
+      </div>
+      <div class="strength-card">
+        <div class="strength-title">Fast Learner</div>
+        <div class="strength-bar"></div>
+        <p class="strength-desc">Went from real estate to healthcare without missing a beat. New tools, new systems, new industries - none of them have slowed me down.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ─────────────────────────────────────────────────── -->
+<section id="services">
+  <div class="container">
+    <div class="section-label">WHAT I DO</div>
+    <h2 class="section-heading">Three niches. One person. Done right.</h2>
+    <div class="section-bar" style="width:188px;"></div>
+    <p class="services-intro">Real estate, healthcare, or general admin - pick one or all three. I have done the work in each and know what it takes to keep things moving.</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-card-top"></div>
+        <div class="service-card-body">
+          <div class="service-label">REAL ESTATE VA</div>
+          <div class="service-title">Transaction and Listing Support</div>
+          <hr class="service-divider" />
+          <ul class="service-items">
+            <li>MLS listing management and updates</li>
+            <li>Transaction coordination end-to-end</li>
+            <li>Scheduling: showings and consultations</li>
+            <li>CMA research and market comparables</li>
+            <li>Vendor coordination: title, lenders, escrow</li>
+            <li>Agent and client communications</li>
+            <li>Digital filing and document organization</li>
+          </ul>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-top"></div>
+        <div class="service-card-body">
+          <div class="service-label">MEDICAL VA</div>
+          <div class="service-title">Clinical Admin and Records</div>
+          <hr class="service-divider" />
+          <ul class="service-items">
+            <li>Multi-provider appointment scheduling</li>
+            <li>EMR and EHR record management</li>
+            <li>Insurance eligibility verification</li>
+            <li>Prior authorization follow-ups</li>
+            <li>Patient communications and triage</li>
+            <li>Billing documentation and AR support</li>
+            <li>Patient data handled with full confidentiality</li>
+          </ul>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-top"></div>
+        <div class="service-card-body">
+          <div class="service-label">GENERAL VA</div>
+          <div class="service-title">Operations and Admin Support</div>
+          <hr class="service-divider" />
+          <ul class="service-items">
+            <li>Email and calendar management</li>
+            <li>Data entry, research, and reporting</li>
+            <li>Document creation and organization</li>
+            <li>Drafting, editing, and written workflows</li>
+            <li>Task and project tracking</li>
+            <li>Cross-timezone coordination</li>
+            <li>SOPs and process documentation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tools-strip">
+    <div class="tools-label">TOOLS AND TECHNOLOGY</div>
+    <div class="tools-pills">
+      <span class="tool-pill">Google Suite</span>
+      <span class="tool-pill">MLS Platforms</span>
+      <span class="tool-pill">EMR / EHR Systems</span>
+      <span class="tool-pill">ClickUp</span>
+      <span class="tool-pill">GoHighLevel</span>
+      <span class="tool-pill">Excel / Google Sheets</span>
+      <span class="tool-pill">Canva</span>
+      <span class="tool-pill">CapCut</span>
+      <span class="tool-pill">AI / LLMs</span>
+      <span class="tool-pill">Zoom</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ───────────────────────────────────────────────── -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label">EXPERIENCE</div>
+    <h2 class="section-heading">Three years. Two companies. Real results.</h2>
+    <div class="section-bar" style="width:183px;"></div>
+
+    <div class="exp-cards">
+      <div class="exp-card">
+        <div class="exp-card-accent"></div>
+        <div class="exp-card-body">
+          <div class="exp-role">Real Estate Virtual Assistant</div>
+          <div class="exp-meta">
+            <span class="exp-company">Kim Barber Group</span>
+            &nbsp;·&nbsp; Ashburn, Virginia, USA &nbsp;·&nbsp; March 2023 - May 2025
+          </div>
+          <p class="exp-desc">Worked with a team of active real estate agents through every stage of the transaction cycle. Managed MLS listings, kept documentation organized across all stages, handled agent and client communications, ran CMA research, and coordinated with title companies, lenders, and escrow to close deals on time.</p>
+          <div class="exp-tags">
+            <span class="exp-tag">MLS Management</span>
+            <span class="exp-tag">Transaction Coordination</span>
+            <span class="exp-tag">CMA Research</span>
+            <span class="exp-tag">Vendor Liaison</span>
+          </div>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-accent"></div>
+        <div class="exp-card-body">
+          <div class="exp-role">Medical Virtual Assistant</div>
+          <div class="exp-meta">
+            <span class="exp-company">Medix Global</span>
+            &nbsp;·&nbsp; Oak Brook, Illinois, USA &nbsp;·&nbsp; June 2025 - Present
+          </div>
+          <p class="exp-desc">Keeping a multi-provider clinic running smoothly from Makati. Handles scheduling across multiple providers, patient records in EMR and EHR systems, insurance eligibility checks, prior auth follow-ups, patient communications, and billing support - all remote, all on time.</p>
+          <div class="exp-tags">
+            <span class="exp-tag">EMR / EHR</span>
+            <span class="exp-tag">Insurance Verification</span>
+            <span class="exp-tag">Scheduling</span>
+            <span class="exp-tag">Billing Support</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY GRACE ────────────────────────────────────────────────── -->
+<div class="why-grace">
+  <div class="container">
+    <div class="why-label">WHY GRACE</div>
+    <div class="why-grid">
+      <div>
+        <div class="why-title">Dual-Niche Specialist</div>
+        <p class="why-desc">Real estate and medical. Both proven.</p>
+      </div>
+      <div>
+        <div class="why-title">Multilingual</div>
+        <p class="why-desc">English, Filipino, and Japanese - ready for any client.</p>
+      </div>
+      <div>
+        <div class="why-title">Remote Track Record</div>
+        <p class="why-desc">Three years. Two US companies. No issues, ever.</p>
+      </div>
+      <div>
+        <div class="why-title">Detail-Oriented</div>
+        <p class="why-desc">Every record and every file is checked. Twice.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CONTACT ──────────────────────────────────────────────────── -->
+<div id="contact">
+  <div class="container">
+    <div class="contact-left">
+      <div class="contact-label">GET IN TOUCH</div>
+      <div class="contact-heading">Ready to work together?</div>
+      <div class="contact-info">grace.a.gandeza@gmail.com &nbsp;·&nbsp; Makati, Philippines (Remote) &nbsp;·&nbsp; Full-Time or Part-Time</div>
+    </div>
+    <a href="mailto:grace.a.gandeza@gmail.com" class="contact-btn">Send Me an Email</a>
+  </div>
+</div>
+<div class="footer-copy">&copy; 2025 Grace Anne O. Gandeza. All rights reserved.</div>
+
+<!-- ── JS ───────────────────────────────────────────────────────── -->
+<script>
+  // Mobile nav toggle
+  const toggle = document.getElementById('navToggle');
+  const links  = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => links.classList.remove('open'))
+  );
+
+  // Close nav on outside click
+  document.addEventListener('click', e => {
+    if (!toggle.contains(e.target) && !links.contains(e.target))
+      links.classList.remove('open');
+  });
+
+  // Active nav link highlight on scroll
+  const sections = document.querySelectorAll('section[id], div[id="contact"]');
+  const navAs = document.querySelectorAll('.nav-links a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navAs.forEach(a => {
+          a.style.color = a.getAttribute('href') === '#' + entry.target.id
+            ? '#ffffff' : '';
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
